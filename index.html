@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duolingo e seu Mapa Estratégico de Crescimento</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --green: #58CC02;
+    --green-dark: #3d9900;
+    --yellow: #FFC800;
+    --blue: #1CB0F6;
+    --red: #FF4B4B;
+    --purple: #CE82FF;
+    --dark: #0a0a0a;
+    --dark2: #141414;
+    --card: #1a1a1a;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0f0f0;
+    --muted: #888;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    padding: 40px 20px;
+    min-height: 100vh;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(88,204,2,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .owl {
+    font-size: 52px;
+    margin-bottom: 12px;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  h1 span { color: var(--green); }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .section-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto 60px;
+  }
+
+  .chart-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chart-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+  }
+
+  .chart-card.wide {
+    grid-column: 1 / -1;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  /* ---- BAR CHART ---- */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 180px;
+    padding-bottom: 28px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    gap: 4px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar-wrap {
+    display: flex;
+    gap: 3px;
+    align-items: flex-end;
+    width: 100%;
+    justify-content: center;
+    height: calc(100% - 20px);
+  }
+
+  .bar {
+    border-radius: 4px 4px 0 0;
+    min-width: 14px;
+    flex: 1;
+    max-width: 26px;
+    position: relative;
+    transition: opacity 0.2s;
+    animation: grow 0.8s ease-out backwards;
+    transform-origin: bottom;
+  }
+
+  @keyframes grow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+
+  .bar:nth-child(1) { background: var(--green); animation-delay: 0.1s; }
+  .bar:nth-child(2) { background: var(--blue); animation-delay: 0.15s; }
+  .bar:nth-child(3) { background: var(--yellow); animation-delay: 0.2s; }
+
+  .bar-label {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-top: 6px;
+  }
+
+  .bar-value {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text);
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 2px;
+  }
+
+  /* ---- LINE CHART ---- */
+  .line-chart-wrap {
+    position: relative;
+    height: 180px;
+  }
+
+  svg.line-chart {
+    width: 100%;
+    height: 100%;
+  }
+
+  .y-labels {
+    position: absolute;
+    left: 0; top: 0; bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .x-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 10px;
+    color: var(--muted);
+    padding: 0 0;
+  }
+
+  /* ---- DONUT ---- */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .donut-svg { flex-shrink: 0; }
+
+  .donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .donut-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .donut-item-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .donut-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .donut-pct {
+    font-size: 12px;
+    color: var(--muted);
+    padding-left: 18px;
+  }
+
+  /* ---- FUNNEL ---- */
+  .funnel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .funnel-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .funnel-bar-wrap {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    height: 32px;
+    overflow: hidden;
+  }
+
+  .funnel-bar {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #000;
+    animation: expand 1s ease-out backwards;
+  }
+
+  @keyframes expand {
+    from { width: 0 !important; }
+  }
+
+  .funnel-label {
+    font-size: 12px;
+    color: var(--muted);
+    width: 100px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .funnel-num {
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    width: 50px;
+    flex-shrink: 0;
+  }
+
+  /* ---- STAT CARDS ---- */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    max-width: 1100px;
+    margin: 0 auto 60px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .stat-card.c1::before { background: var(--green); }
+  .stat-card.c2::before { background: var(--blue); }
+  .stat-card.c3::before { background: var(--yellow); }
+  .stat-card.c4::before { background: var(--purple); }
+  .stat-card.c5::before { background: var(--red); }
+
+  .stat-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .stat-change {
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  /* ---- DIVIDER / SECTION ---- */
+  .section-block {
+    max-width: 1100px;
+    margin: 0 auto 20px;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+    max-width: 1100px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  .note {
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    font-size: 11px;
+    color: #555;
+    text-align: center;
+  }
+
+  .churn-track {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 16px 0;
+    position: relative;
+  }
+
+  .churn-point {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+  }
+
+  .churn-point::before {
+    content: '';
+    position: absolute;
+    top: 11px; left: -50%;
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    z-index: 0;
+  }
+  .churn-point:first-child::before { display: none; }
+
+  .churn-dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 6px;
+  }
+
+  .churn-val { font-size: 14px; font-weight: 700; color: #fff; }
+  .churn-yr { font-size: 10px; color: var(--muted); }
+</style>
+</head>
+<body>
+<!-- KPIs -->
+<div class="section-block">
+  <div class="section-label">Visão Geral</div>
+  <div class="section-title">Métricas-chave (Q1 2025 vs Q1 2024)</div>
+  <div class="section-desc">Dados oficiais dos relatórios trimestrais do Duolingo (SEC filings).</div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card c1">
+    <div class="stat-val">128M</div>
+    <div class="stat-label">MAUs</div>
+    <div class="stat-change">↑ 24% YoY</div>
+  </div>
+  <div class="stat-card c2">
+    <div class="stat-val">47.7M</div>
+    <div class="stat-label">DAUs</div>
+    <div class="stat-change">↑ 40% YoY</div>
+  </div>
+  <div class="stat-card c3">
+    <div class="stat-val">10.9M</div>
+    <div class="stat-label">Assinantes Pagos</div>
+    <div class="stat-change">↑ 37% YoY</div>
+  </div>
+  <div class="stat-card c4">
+    <div class="stat-val">$268M</div>
+    <div class="stat-label">Total Bookings (Q1)</div>
+    <div class="stat-change">↑ 41% YoY</div>
+  </div>
+  <div class="stat-card c5">
+    <div class="stat-val">37%</div>
+    <div class="stat-label">DAU/MAU Ratio</div>
+    <div class="stat-change">↑ de 28% (2023)</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CHART 1: DAU e MAU histórico -->
+<div class="section-block">
+  <div class="section-label">Ativação & Retenção</div>
+  <div class="section-title">Crescimento de DAU e MAU (2022–2025)</div>
+  <div class="section-desc">O DAU/MAU ratio é o principal indicador de retenção diária. Subiu de ~26% (2022) para ~37% (2025), reflexo direto das melhorias de gamificação e streaks.</div>
+</div>
+
+<div class="charts-grid">
+  <div class="chart-card wide">
+    <div class="card-title">DAU vs MAU por Trimestre — Usuários (milhões)</div>
+    <div class="card-sub">Fonte: SEC Filings Duolingo 2022–2025</div>
+
+    <div class="bar-chart" id="dau-mau-chart">
+      <!-- Q3 2022 -->
+      <div class="bar-group">
+        <div class="bar-wrap">
+          <div class="bar" style="height: calc(14.9/130*100%);"><span class="bar-value">14.9</span></div>
+          <div class="bar" style="height: calc(56.5/130*100%);"><span class="bar-value">56.5</span></div>
+        </div>
+        <div class="bar-label">Q3'22</div>
+      </div>
+      <!-- Q1 2023 -->
+      <div class="bar-group">
+        <div class="bar-wrap">
+          <div class="bar" style="height: calc(20.3/130*100%);"><span class="bar-value">20.3</span></div>
+          <div class="bar" style="height: calc(72.6/130*100%);"><span class="bar-value">72.6</span></div>
+        </div>
+        <div class="bar-label">Q1'23</div>
+      </div>
+      <!-- Q4 2023 -->
+      <div class="bar-group">
+        <div class="bar-wrap">
+          <div class="bar" style="height: calc(26.9/130*100%);"><span class="bar-value">26.9</span></div>
+          <div class="bar" style="height: calc(88.4/130*100%);"><span class="bar-value">88.4</span></div>
+        </div>
+        <div class="bar-label">Q4'23</div>
+      </div>
+      <!-- Q1 2024 -->
+      <div class="bar-group">
+        <div class="bar-wrap">
+          <div class="bar" style="height: calc(31.4/130*100%);"><span class="bar-value">31.4</span></div>
+          <div class="bar" style="height: calc(97.6/130*100%);"><span class="bar-value">97.6</span></div>
+        </div>
+        <div class="bar-label">Q1'24</div>
+      </div>
+      <!-- Q2 2024 -->
+      <div class="bar-group">
+        <div class="bar-wrap">
+          <div class="bar" style="height: calc(34.1/130*100%);"><span class="bar-value">34.1</span></div>
+          <div class="bar" style="height: calc(103.6/130*100%);"><span class="bar-value">103.6</span></div>
+        </div>
+        <div class="bar-label">Q2'24</div>
+      </div>
+      <!-- Q1 2025 -->
+      <div class="bar-group">
+        <div class="bar-wrap">
+          <div class="bar" style="height: calc(47.7/130*100%);"><span class="bar-value">47.7</span></div>
+          <div class="bar" style="height: calc(128.3/130*100%);"><span class="bar-value">128.3</span></div>
+        </div>
+        <div class="bar-label">Q1'25</div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>DAU (milhões)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>MAU (milhões)</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CHART 2: Receita e Assinantes -->
+<div class="section-block">
+  <div class="section-label">Monetização</div>
+  <div class="section-title">Modelo de Receita — Assinaturas vs Outros</div>
+  <div class="section-desc">A receita de assinaturas (Duolingo Plus/Max) já representa ~82% da receita total. Publicidade, Duolingo English Test e compras in-app compõem o restante.</div>
+</div>
+
+<div class="charts-grid">
+  <!-- Donut: mix de receita -->
+  <div class="chart-card">
+    <div class="card-title">Mix de Receita — Q3 2024</div>
+    <div class="card-sub">Fonte: SEC Q3 2024 · Total: $192.6M</div>
+    <div class="donut-wrap">
+      <svg class="donut-svg" width="130" height="130" viewBox="0 0 130 130">
+        <!-- Donut rings: subscription 82%, outros 18% -->
+        <!-- Using stroke-dasharray trick -->
+        <circle cx="65" cy="65" r="50" fill="none" stroke="#1e1e1e" stroke-width="22"/>
+        <!-- subscription: 82% of circumference = 257.3 -->
+        <circle cx="65" cy="65" r="50" fill="none" stroke="#58CC02" stroke-width="22"
+          stroke-dasharray="257.3 313.8" stroke-dashoffset="78.5" stroke-linecap="butt"/>
+        <!-- advertising: ~7% = 22 -->
+        <circle cx="65" cy="65" r="50" fill="none" stroke="#1CB0F6" stroke-width="22"
+          stroke-dasharray="22 313.8" stroke-dashoffset="-178.9" stroke-linecap="butt"/>
+        <!-- english test: ~7% = 22 -->
+        <circle cx="65" cy="65" r="50" fill="none" stroke="#FFC800" stroke-width="22"
+          stroke-dasharray="22 313.8" stroke-dashoffset="-200.9" stroke-linecap="butt"/>
+        <!-- in-app: ~4% = 12.5 -->
+        <circle cx="65" cy="65" r="50" fill="none" stroke="#CE82FF" stroke-width="22"
+          stroke-dasharray="12.5 313.8" stroke-dashoffset="-222.9" stroke-linecap="butt"/>
+        <text x="65" y="61" text-anchor="middle" fill="#fff" font-size="20" font-family="DM Serif Display, serif">82%</text>
+        <text x="65" y="77" text-anchor="middle" fill="#888" font-size="10" font-family="DM Sans, sans-serif">Assinatura</text>
+      </svg>
+      <div class="donut-legend">
+        <div class="donut-item">
+          <div class="donut-item-header"><div class="donut-dot" style="background:var(--green)"></div>Assinaturas</div>
+          <div class="donut-pct">82% · $157.6M</div>
+        </div>
+        <div class="donut-item">
+          <div class="donut-item-header"><div class="donut-dot" style="background:var(--blue)"></div>Publicidade</div>
+          <div class="donut-pct">~7% · $13–14M</div>
+        </div>
+        <div class="donut-item">
+          <div class="donut-item-header"><div class="donut-dot" style="background:var(--yellow)"></div>English Test</div>
+          <div class="donut-pct">~7% · $12–13M</div>
+        </div>
+        <div class="donut-item">
+          <div class="donut-item-header"><div class="donut-dot" style="background:var(--purple)"></div>In-App Purchases</div>
+          <div class="donut-pct">~4% · $9–10M</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Assinantes pagos crescimento -->
+  <div class="chart-card">
+    <div class="card-title">Assinantes Pagos — Evolução</div>
+    <div class="card-sub">Fonte: SEC Filings 2022–2025 (em milhões)</div>
+    <div class="bar-chart">
+      <div class="bar-group">
+        <div class="bar-wrap">
+          <div class="bar" style="height:calc(2.9/12*100%); background: var(--purple);"><span class="bar-value">2.9M</span></div>
+        </div>
+        <div class="bar-label">Q1'22</div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-wrap">
+          <div class="bar" style="height:calc(3.7/12*100%); background: var(--purple);"><span class="bar-value">3.7M</span></div>
+        </div>
+        <div class="bar-label">Q3'22</div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-wrap">
+          <div class="bar" style="height:calc(4.8/12*100%); background: var(--purple);"><span class="bar-value">4.8M</span></div>
+        </div>
+        <div class="bar-label">Q1'23</div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-wrap">
+          <div class="bar" style="height:calc(6.6/12*100%); background: var(--purple);"><span class="bar-value">6.6M</span></div>
+        </div>
+        <div class="bar-label">Q4'23</div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-wrap">
+          <div class="bar" style="height:calc(7.4/12*100%); background: var(--purple);"><span class="bar-value">7.4M</span></div>
+        </div>
+        <div class="bar-label">Q1'24</div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-wrap">
+          <div class="bar" style="height:calc(8.0/12*100%); background: var(--purple);"><span class="bar-value">8.0M</span></div>
+        </div>
+        <div class="bar-label">Q2'24</div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-wrap">
+          <div class="bar" style="height:calc(10.9/12*100%); background: var(--purple);"><span class="bar-value">10.9M</span></div>
+        </div>
+        <div class="bar-label">Q1'25</div>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div>Assinantes Duolingo Plus/Max (milhões)</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CHART 3: Churn ao longo do tempo -->
+<div class="section-block">
+  <div class="section-label">Retenção & Churn</div>
+  <div class="section-title">Queda do Churn Mensal (2020–2025)</div>
+  <div class="section-desc">A retenção do D1 saiu de 12% em 2012 para 55% em 2024, graças a streaks, ligas competitivas, notificações personalizadas por IA e conteúdo adaptativo.</div>
+</div>
+
+<div class="charts-grid">
+  <div class="chart-card wide">
+    <div class="card-title">Churn Mensal de Usuários (%)</div>
+    <div class="card-sub">Fonte: StriveCloud (2026) com base em dados públicos Duolingo — Western Markets</div>
+
+    <div style="margin: 16px 0 8px;">
+      <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:4px;">
+        <span>Ano</span><span>Churn %</span>
+      </div>
+
+      <!-- 2020 -->
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+        <span style="font-size:12px; color:#888; width:40px;">2020</span>
+        <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:4px; height:28px; overflow:hidden;">
+          <div style="width:94%; height:100%; background:linear-gradient(90deg,#FF4B4B,#ff7a7a); border-radius:4px; display:flex; align-items:center; padding-left:10px; font-size:12px; font-weight:700; color:#000; animation: expand 1s ease-out backwards; animation-delay:0.1s;">47%</div>
+        </div>
+      </div>
+      <!-- 2021 -->
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+        <span style="font-size:12px; color:#888; width:40px;">2021</span>
+        <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:4px; height:28px; overflow:hidden;">
+          <div style="width:82%; height:100%; background:linear-gradient(90deg,#FF7043,#ffa07a); border-radius:4px; display:flex; align-items:center; padding-left:10px; font-size:12px; font-weight:700; color:#000; animation: expand 1s ease-out backwards; animation-delay:0.2s;">41%</div>
+        </div>
+      </div>
+      <!-- 2022 -->
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+        <span style="font-size:12px; color:#888; width:40px;">2022</span>
+        <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:4px; height:28px; overflow:hidden;">
+          <div style="width:74%; height:100%; background:linear-gradient(90deg,#FFC800,#ffe066); border-radius:4px; display:flex; align-items:center; padding-left:10px; font-size:12px; font-weight:700; color:#000; animation: expand 1s ease-out backwards; animation-delay:0.3s;">37%</div>
+        </div>
+      </div>
+      <!-- 2023 -->
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;">
+        <span style="font-size:12px; color:#888; width:40px;">2023</span>
+        <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:4px; height:28px; overflow:hidden;">
+          <div style="width:56%; height:100%; background:linear-gradient(90deg,#8BC34A,#AED581); border-radius:4px; display:flex; align-items:center; padding-left:10px; font-size:12px; font-weight:700; color:#000; animation: expand 1s ease-out backwards; animation-delay:0.4s;">28%</div>
+        </div>
+      </div>
+      <!-- 2024 -->
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-size:12px; color:#888; width:40px;">2025</span>
+        <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:4px; height:28px; overflow:hidden;">
+          <div style="width:52%; height:100%; background:linear-gradient(90deg,#58CC02,#7ed957); border-radius:4px; display:flex; align-items:center; padding-left:10px; font-size:12px; font-weight:700; color:#000; animation: expand 1s ease-out backwards; animation-delay:0.5s;">~26%</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:11px; color:#555; margin-top:14px;">* Churn medido em mercados ocidentais. Queda de 47% → ~26% em 5 anos = redução de ~45% no churn.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CHART 4: Funil de Aquisição/Ativação -->
+<div class="section-block">
+  <div class="section-label">Funil de Crescimento</div>
+  <div class="section-title">Atração → Ativação → Retenção → Monetização → Promotores</div>
+  <div class="section-desc">Estimativa baseada nos relatórios públicos. O desafio maior está na conversão freemium → premium (apenas ~8,5% dos MAUs pagam).</div>
+</div>
+
+<div class="charts-grid">
+  <div class="chart-card wide">
+    <div class="card-title">Funil de Usuários Duolingo — Q1 2025 (em milhões)</div>
+    <div class="card-sub">Baseado em dados oficiais + estimativas do setor</div>
+
+    <div style="margin-top: 16px; display:flex; flex-direction:column; gap:10px;">
+
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-size:12px; color:#888; width:130px; text-align:right;">Downloads Acumulados</span>
+        <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:6px; height:36px; overflow:hidden;">
+          <div style="width:100%; height:100%; background:#1e3a4a; border-radius:6px; display:flex; align-items:center; padding-left:12px; font-size:13px; font-weight:700; color:#1CB0F6; animation:expand 1s ease-out;">~1 bilhão+</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-size:12px; color:#888; width:130px; text-align:right;">Usuários Registrados</span>
+        <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:6px; height:36px; overflow:hidden;">
+          <div style="width:72%; height:100%; background:#1e3a3a; border-radius:6px; display:flex; align-items:center; padding-left:12px; font-size:13px; font-weight:700; color:#58CC02; animation:expand 1s 0.1s ease-out backwards;">~500M registrados</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-size:12px; color:#888; width:130px; text-align:right;">MAU (Ativos/Mês)</span>
+        <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:6px; height:36px; overflow:hidden;">
+          <div style="width:46%; height:100%; background:#1e3348; border-radius:6px; display:flex; align-items:center; padding-left:12px; font-size:13px; font-weight:700; color:#58CC02; animation:expand 1s 0.2s ease-out backwards;">128.3M MAU</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-size:12px; color:#888; width:130px; text-align:right;">DAU (Ativos/Dia)</span>
+        <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:6px; height:36px; overflow:hidden;">
+          <div style="width:29%; height:100%; background:#1a3a20; border-radius:6px; display:flex; align-items:center; padding-left:12px; font-size:13px; font-weight:700; color:#7ed957; animation:expand 1s 0.3s ease-out backwards;">47.7M DAU</div>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-size:12px; color:#888; width:130px; text-align:right;">Assinantes Pagos</span>
+        <div style="flex:1; background:rgba(255,255,255,0.05); border-radius:6px; height:36px; overflow:hidden;">
+          <div style="width:8%; height:100%; background:#2d1a4a; border-radius:6px; display:flex; align-items:center; padding-left:12px; font-size:13px; font-weight:700; color:#CE82FF; animation:expand 1s 0.4s ease-out backwards; min-width:80px;">10.9M</div>
+        </div>
+      </div>
+
+    </div>
+    <p style="font-size:11px; color:#555; margin-top:14px;">* Taxa de conversão para pagamento: ~8.5% dos MAU. Principal alavanca de receita = aumentar essa conversão.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CHART 5: Receita Trimestral -->
+<div class="section-block">
+  <div class="section-label">Crescimento de Receita</div>
+  <div class="section-title">Receita Total por Trimestre (US$ milhões)</div>
+</div>
+
+<div class="charts-grid">
+  <div class="chart-card wide">
+    <div class="card-title">Receita Trimestral — Assinaturas vs Outras Receitas</div>
+    <div class="card-sub">Fonte: SEC Filings Duolingo. Crescimento sustentado ~40-53% YoY em assinaturas.</div>
+
+    <div style="display:flex; flex-direction:column; gap:6px; margin-top:16px;">
+
+      <!-- Q1 2023 -->
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:11px; color:#888; width:55px;">Q1'23</span>
+        <div style="flex:1; display:flex; height:26px; border-radius:4px; overflow:hidden;">
+          <div style="width:calc(86.2/230*100%); background:#58CC02; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#000; animation:expand 1s ease-out;">$86.2</div>
+          <div style="width:calc(29.5/230*100%); background:#1CB0F6; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#000; animation:expand 1s 0.1s ease-out backwards;">$29.5</div>
+        </div>
+        <span style="font-size:11px; color:#fff; font-weight:600; width:40px;">$115.7</span>
+      </div>
+
+      <!-- Q2 2023 -->
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:11px; color:#888; width:55px;">Q2'23</span>
+        <div style="flex:1; display:flex; height:26px; border-radius:4px; overflow:hidden;">
+          <div style="width:calc(95.2/230*100%); background:#58CC02; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#000; animation:expand 1s ease-out;">$95.2</div>
+          <div style="width:calc(31.7/230*100%); background:#1CB0F6; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#000; animation:expand 1s 0.1s ease-out backwards;">$31.7</div>
+        </div>
+        <span style="font-size:11px; color:#fff; font-weight:600; width:40px;">$126.9</span>
+      </div>
+
+      <!-- Q3 2023 -->
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:11px; color:#888; width:55px;">Q3'23</span>
+        <div style="flex:1; display:flex; height:26px; border-radius:4px; overflow:hidden;">
+          <div style="width:calc(105.9/230*100%); background:#58CC02; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#000; animation:expand 1s ease-out;">$105.9</div>
+          <div style="width:calc(31.7/230*100%); background:#1CB0F6; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#000; animation:expand 1s 0.1s ease-out backwards;">$31.7</div>
+        </div>
+        <span style="font-size:11px; color:#fff; font-weight:600; width:40px;">$137.6</span>
+      </div>
+
+      <!-- Q4 2023 -->
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:11px; color:#888; width:55px;">Q4'23</span>
+        <div style="flex:1; display:flex; height:26px; border-radius:4px; overflow:hidden;">
+          <div style="width:calc(120/230*100%); background:#58CC02; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#000; animation:expand 1s ease-out;">~$120</div>
+          <div style="width:calc(31/230*100%); background:#1CB0F6; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#000; animation:expand 1s 0.1s ease-out backwards;">$31</div>
+        </div>
+        <span style="font-size:11px; color:#fff; font-weight:600; width:40px;">$151</span>
+      </div>
+
+      <!-- Q1 2024 -->
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:11px; color:#888; width:55px;">Q1'24</span>
+        <div style="flex:1; display:flex; height:26px; border-radius:4px; overflow:hidden;">
+          <div style="width:calc(131.7/230*100%); background:#3d9900; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#fff; animation:expand 1s ease-out;">$131.7</div>
+          <div style="width:calc(35.9/230*100%); background:#0d8fc7; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#fff; animation:expand 1s 0.1s ease-out backwards;">$35.9</div>
+        </div>
+        <span style="font-size:11px; color:#fff; font-weight:600; width:40px;">$167.6</span>
+      </div>
+
+      <!-- Q2 2024 -->
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:11px; color:#888; width:55px;">Q2'24</span>
+        <div style="flex:1; display:flex; height:26px; border-radius:4px; overflow:hidden;">
+          <div style="width:calc(143.9/230*100%); background:#3d9900; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#fff; animation:expand 1s ease-out;">$143.9</div>
+          <div style="width:calc(34.4/230*100%); background:#0d8fc7; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#fff; animation:expand 1s 0.1s ease-out backwards;">$34.4</div>
+        </div>
+        <span style="font-size:11px; color:#fff; font-weight:600; width:40px;">$178.3</span>
+      </div>
+
+      <!-- Q3 2024 -->
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:11px; color:#888; width:55px;">Q3'24</span>
+        <div style="flex:1; display:flex; height:26px; border-radius:4px; overflow:hidden;">
+          <div style="width:calc(157.6/230*100%); background:#3d9900; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#fff; animation:expand 1s ease-out;">$157.6</div>
+          <div style="width:calc(35/230*100%); background:#0d8fc7; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:10px; font-weight:700; color:#fff; animation:expand 1s 0.1s ease-out backwards;">$35</div>
+        </div>
+        <span style="font-size:11px; color:#fff; font-weight:600; width:40px;">$192.6</span>
+      </div>
+
+    </div>
+
+    <div class="legend" style="margin-top:16px;">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Receita de Assinaturas</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Outras Receitas (Ads + DET + IAP)</div>
+    </div>
+  </div>
+</div>
+
+<p class="note">Dados baseados em relatórios trimestrais oficiais da Duolingo (SEC Filings 8-K/8-K/A) e análises setoriais (StriveCloud, Lenny's Newsletter). Valores em USD. <br> Referências: <br> Duolingo, Inc. — Q4 FY2023 Shareholder Letter (SEC Form 8-K). Disponível em: https://www.sec.gov/Archives/edgar/data/0001562088/000156208824000048/q4fy23shareholderletter.htm; <br> Duolingo, Inc. — Q1 FY2025 Shareholder Letter (SEC Form 8-K). Disponível em: https://www.sec.gov/Archives/edgar/data/0001562088/000156208825000165/q2fy25duolingo6-30x25share.htm; <br>  StriveCloud — "Duolingo Gamification Explained: How They Reduced Churn from 47% to 28%" (2026). Disponível em: https://www.strivecloud.io/blog/gamification-examples-boost-user-retention-duolingo; <br> Mazal, Jorge — "How Duolingo Reignited User Growth", Lenny's Newsletter (2025). Disponível em: https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth; <br>  Duolingo, Inc. — Q3 FY2024 Shareholder Letter (SEC Form 8-K). Disponível em: https://www.sec.gov/Archives/edgar/data/0001562088/000156208824000248/q3fy24duolingo09-30x24shar.htm; <br> Duolingo, Inc. — Q2 FY2024 Shareholder Letter (SEC Form 8-K). Disponível em: https://www.sec.gov/Archives/edgar/data/0001562088/000156208824000203/q2fy24duolingo06-30x24pres.htm</p>
+
+</body>
+</html>
